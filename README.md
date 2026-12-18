@@ -1,6 +1,6 @@
 # Freebox Monitor (Docker)
 
-Version web et serveur de l'appli Android [freebox-monitor](https://github.com/jhenninot/freebox-monitor) :
+Surveillance de la Freebox en version web et serveur (elle reprend les fonctions de l'ancienne appli Android, abandonnée) :
 un conteneur qui tourne en permanence à côté de la Freebox, garde l'historique et prévient quand quelque chose change.
 
 ```
@@ -52,8 +52,8 @@ Freebox ──API locale──> freebox-monitor (Node + Express + SQLite) ──
   rappel des appareils surveillés sans IP fixe
 - DNS : serveurs DNS distribués par le DHCP de la box (5 au plus, ordre modifiable), préréglages (Freebox,
   Cloudflare, Quad9, Google, FDN…), test de réponse de chaque serveur, avertissement si la box n'est plus dans la liste
-- Redirections de ports : liste, ajout (plages, IP source), modification, activation, suppression, avec les
-  avertissements de l'appli Android (port déjà pris par la box ou une autre redirection, destination sans IP fixe,
+- Redirections de ports : liste, ajout (plages, IP source), modification, activation, suppression, avec des
+  avertissements (port déjà pris par la box ou une autre redirection, destination sans IP fixe,
   IPv4 partagée) ; état de la DMZ et ports utilisés par les services de la box
 - Serveur VPN : démarrer / arrêter WireGuard, OpenVPN, IPsec, PPTP, port, MTU, chiffrement ; connexions en cours
   (déconnecter) ; accès (création, IP réservée, mot de passe) ; fichier de configuration et QR code WireGuard
@@ -190,7 +190,7 @@ server/src/
 ├── cli.js            réinitialisation d'un mot de passe en ligne de commande
 ├── app.js            API REST + flux temps réel (SSE) + fichiers de l'interface
 ├── collector.js      collecte périodique, journal, envoi des alertes
-├── alerts.js         règles des alertes (traduites de l'appli Android)
+├── alerts.js         règles des alertes (reprises de l'ancienne appli Android)
 ├── webpush.js        notifications Web Push : clés VAPID, chiffrement, abonnés, renvoi après coupure
 ├── db.js             SQLite : schéma, migrations, agrégats, conservation
 ├── security.js       HMAC Freebox, AES-GCM, cookies signés
@@ -205,7 +205,7 @@ web/public/sw.js      service worker : appli installable, affichage des notifica
 
 ## Prochaines étapes
 
-- Fonctions de l'appli Android reprises (lot 2) : fait, sauf l'inscription des téléphones via le relais Firebase
+- Fonctions de l'ancienne appli Android reprises (lot 2) : fait. L'appli Android et son relais Firebase sont abandonnés.
 - À venir : ping et qualité Internet (latence, perte), surveillance des services (Home Assistant, NPM, Mealie, Proxmox)
 - Test de débit à la demande : fait (lancement manuel uniquement)
 - **Lot 3** : Wi-Fi par appareil, rapport mensuel, capteurs MQTT pour Home Assistant
